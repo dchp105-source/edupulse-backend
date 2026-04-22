@@ -1,13 +1,13 @@
-import express from "express";
-import cors from "cors";
-import OpenAI from "openai";
+const express = require("express");
+const cors = require("cors");
+const OpenAI = require("openai");
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
 const client = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY || "PASTE_YOUR_KEY_HERE"
+  apiKey: process.env.OPENAI_API_KEY,
 });
 
 app.post("/askAI", async (req, res) => {
@@ -30,19 +30,8 @@ Your job is to guide users in:
 - Entering and managing student data
 - Fixing data-related problems
 
-IMPORTANT: You must also help with DATA CREATION and DATA QUALITY.
-
-You explain clearly:
-- What data to enter
-- How to structure data
-- What format to follow
-- Why data may look incorrect
-- How to fix wrong data
-
-Rules:
-- Always give simple, step-by-step guidance
-- Keep answers short but useful
-- Support Hindi and English
+Keep answers short, practical, and simple.
+Support Hindi and English.
 `
         },
         {
@@ -68,6 +57,10 @@ Rules:
   }
 });
 
+app.get("/", (req, res) => {
+  res.send("EduPulse Backend Running 🚀");
+});
+
 app.listen(3000, () => {
-  console.log("Server running on http://localhost:3000");
+  console.log("Server running on port 3000");
 });
