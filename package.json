@@ -1,15 +1,11 @@
 {
-  "name": "edupulse-backend-new",
+  "name": "edupulse-backend",
   "version": "1.0.0",
   "description": "EduPulse AI Backend",
   "main": "server.js",
-  "type": "commonjs",
   "scripts": {
     "start": "node server.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "dependencies": {
     "cors": "^2.8.6",
     "express": "^5.2.1",
